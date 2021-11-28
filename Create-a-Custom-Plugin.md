@@ -1,5 +1,3 @@
-WARNING: Tutorial not completed yet. Work in progress.
-
 In this tutorial you will learn how to build your own DSP plugin for your Aurora DSP. 
 
 This tutorial requires the following software: 
@@ -10,6 +8,9 @@ This tutorial requires the following software:
 This tutorial requires the following skills:
 * Some basic knowledge about HTML if you want to build your own GUI
 * Knowledge how to work with the command line (terminal)
+
+Additionally required:
+* A good coffee machine and delicious chocolate
 
 ## Building DSP Schematic with SigmaStudio
 First you should visit the directory _SOURCES/SIGMASTUDIO/template_ of the Aurora repository.
@@ -44,7 +45,26 @@ Some DSP functions require multiple blocks in SigmaStudio, e.g. low pass and hig
 Please evaluate the example plugins in the repository to learn which SigmaStudio block you have to use for each function. You can simply copy & paste them into your own plugin and adjust the names.
 
 ## Building HTML GUI
-TODO
+The next (optional) step is to build a html gui for your plugin. This is the step where you need some basic html skills.  You can find a template for this in the directory _SOURCES/WEBAPP/plugins/template_.
+For each DSP function of your plugin you define a button tag (see table below). For the id you specify the full name (including prefix but without suffix) of the dsp function in you Sigma Studio project. For the inner html you can write any label you want. It is up to you how you layout the buttons on your GUI.
+
+| DSP function  | Tag           |
+| ------------- | ------------- |
+| High Pass     | `<button class="hp" id="HP...">HP</button>` |
+| Low Pass      | `<button class="hp" id="LP...">LP</button>` |
+| High Shelving | `<button class="shlv" id="HighShelv...">HighShlev</button>` |
+| Low Shelving  | `<button class="shlv" id="LowShelv...">LowShelv</button>` |
+| Parametric EQ | `<button class="peq" id="PEQ...">PEQ</button>` |
+| Parametric EQ Bank | `<button class="peq" id="PeqBank...">PEQ</button>` |
+| Phase (Allpass) | `<button class="phase" id="Phase...">Phase</button>` |
+| Delay         | `<button class="delay" id="Delay...">Delay</button>` |
+| Gain          | `<button class="gain" id="Gain...">Gain</button>` |
+| FIR           | `<button class="fir" id="FIR...">FIR</button>` |
+| Crossover High Pass & Low Pass | `<button class="hp" id="XO...">XO</button>` |
+
+There is one exception: The id of the crossover block starts with the prefix _XO_ because a crossover always uses a low pass and a high pass branch.
+It is recommend that you check out the example plugins of the repository to get an impression how a GUI for a plugin is made.
+Now remember your chocolate and your coffee.
 
 ## Compiling the Aurora Plugin
 The final step is to compile the Aurora plugin. Therefore, you call the python script _sigma2aurora.py_, which you can find in _SOURCES/sigma2aurora_.
