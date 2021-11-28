@@ -22,7 +22,26 @@ After you have finished the design of your plugin (and hopefully saved it) click
 Congrats, the first step on your way to your own plugin is done. Take a coffee and some chocolate.
 
 ## Naming Convention
-TODO
+In order to make the new plugin working you have to follow a naming convention for the DSP blocks. The following table specifies prefixes for each supported dsp block. After that prefix you can specify any name you like.
+
+| DSP function  | Prefix        |
+| ------------- | ------------- |
+| High Pass     | HP            |
+| Low Pass      | LP            |
+| High Shelving | HighShelv     |
+| Low Shelving  | LowShelv      |
+| Parametric EQ | PEQ           |
+| Parametric EQ Bank | PeqBank  |
+| Phase (Allpass) | Phase       |
+| Delay         | Delay         |
+| Gain          | Gain          |
+| FIR           | FIR           |
+| Crossover High Pass | XOHP    |
+| Crossover Low Pass  | XOLP    |
+
+Some DSP functions require multiple blocks in SigmaStudio, e.g. low pass and high pass filters which are made from multiple biquad stages depending on their order. These blocks need an additional suffix to define the stage. This suffix is a _:_ followed by a number, e.g. _:1,:2,:3,:4_. Currently the following DSP functions support multiple blocks: High Pass, Low Pass, Crossover High Pass, Crossover Lowpass.
+
+Please evaluate the example plugins in the repository to learn which SigmaStudio block you have to use for each function. You can simply copy & paste them into your own plugin and adjust the names.
 
 ## Building HTML GUI
 TODO
